@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Starfall Learning World — $100B Edition</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #0a0a0a;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 32px;
+      background: rgba(10,10,10,.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    nav .logo { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.5px; }
+    nav .logo span { color: #ffd700; }
+
+    nav .nav-btns { display: flex; gap: 12px; }
+
+    .btn {
+      border: none;
+      border-radius: 50px;
+      padding: 10px 22px;
+      font-size: .9rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform .15s, box-shadow .15s, opacity .15s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.4); }
+    .btn-ghost { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.25); }
+    .btn-ghost:hover { border-color: #fff; }
+    .btn-gold {
+      background: linear-gradient(135deg, #ffd700, #ff8f00);
+      color: #000;
+      font-size: 1rem;
+    }
+    .btn-x { background: #000; color: #fff; border: 2px solid #333; }
+    .btn-x:hover { background: #111; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      background: radial-gradient(ellipse at 50% 0%, rgba(255,215,0,.12) 0%, transparent 60%),
+                  radial-gradient(ellipse at 80% 80%, rgba(99,102,241,.15) 0%, transparent 50%),
+                  #0a0a0a;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,215,0,.1);
+      border: 1px solid rgba(255,215,0,.3);
+      border-radius: 50px;
+      padding: 6px 18px;
+      font-size: .8rem;
+      font-weight: 700;
+      color: #ffd700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 8vw, 6rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -2px;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 .grad {
+      background: linear-gradient(135deg, #ffd700 0%, #ff8f00 50%, #ef5350 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .price-tag {
+      font-size: clamp(3rem, 10vw, 7rem);
+      font-weight: 900;
+      letter-spacing: -3px;
+      background: linear-gradient(135deg, #ffd700, #fff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin: 8px 0 24px;
+      line-height: 1;
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,.6);
+      max-width: 520px;
+      line-height: 1.7;
+      margin-bottom: 40px;
+    }
+
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 64px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .stat { text-align: center; }
+    .stat .num { font-size: 2.2rem; font-weight: 900; color: #ffd700; }
+    .stat .label { font-size: .8rem; color: rgba(255,255,255,.5); text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+
+    /* ── SCROLL STRIP ── */
+    .strip {
+      overflow: hidden;
+      background: #111;
+      border-top: 1px solid #1e1e1e;
+      border-bottom: 1px solid #1e1e1e;
+      padding: 18px 0;
+    }
+
+    .strip-inner {
+      display: flex;
+      gap: 48px;
+      animation: scroll-left 20s linear infinite;
+      white-space: nowrap;
+    }
+
+    .strip-inner span { font-size: 1rem; color: rgba(255,255,255,.4); font-weight: 600; }
+    .strip-inner span b { color: #ffd700; }
+
+    @keyframes scroll-left {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ── FEATURES ── */
+    .section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 100px 24px;
+    }
+
+    .section-label {
+      text-align: center;
+      font-size: .8rem;
+      font-weight: 700;
+      color: #ffd700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .section h2 {
+      text-align: center;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 900;
+      letter-spacing: -1px;
+      margin-bottom: 60px;
+      line-height: 1.2;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: #111;
+      border: 1px solid #1e1e1e;
+      border-radius: 20px;
+      padding: 28px;
+      transition: border-color .2s, transform .2s;
+    }
+    .feature-card:hover { border-color: #ffd700; transform: translateY(-4px); }
+    .feature-card .icon { font-size: 2.2rem; margin-bottom: 14px; }
+    .feature-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+    .feature-card p { font-size: .9rem; color: rgba(255,255,255,.5); line-height: 1.6; }
+
+    /* ── MODULES SHOWCASE ── */
+    .modules-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: -20px;
+    }
+
+    .mod-chip {
+      background: #111;
+      border: 1px solid #222;
+      border-radius: 50px;
+      padding: 10px 20px;
+      font-size: .9rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background .2s, border-color .2s;
+    }
+    .mod-chip:hover { background: #1a1a1a; border-color: #ffd700; }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials {
+      background: #0d0d0d;
+      padding: 100px 24px;
+    }
+
+    .testi-grid {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .testi-card {
+      background: #111;
+      border: 1px solid #1e1e1e;
+      border-radius: 20px;
+      padding: 28px;
+    }
+
+    .testi-card .quote {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: rgba(255,255,255,.8);
+      margin-bottom: 20px;
+    }
+
+    .testi-card .author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .testi-card .avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      font-size: 1.6rem;
+      display: flex; align-items: center; justify-content: center;
+      background: #1e1e1e;
+    }
+
+    .testi-card .name { font-weight: 700; font-size: .95rem; }
+    .testi-card .handle { font-size: .8rem; color: rgba(255,255,255,.4); }
+    .testi-card .stars-row { color: #ffd700; font-size: .9rem; margin-bottom: 14px; }
+
+    /* ── CTA ── */
+    .cta-section {
+      text-align: center;
+      padding: 120px 24px;
+      background: radial-gradient(ellipse at 50% 100%, rgba(255,215,0,.1) 0%, transparent 60%);
+    }
+
+    .cta-section h2 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 900;
+      letter-spacing: -1.5px;
+      margin-bottom: 16px;
+    }
+
+    .cta-section p {
+      color: rgba(255,255,255,.5);
+      font-size: 1.05rem;
+      margin-bottom: 40px;
+    }
+
+    .buy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #ffd700, #ff8f00);
+      color: #000;
+      font-size: 1.2rem;
+      font-weight: 900;
+      border: none;
+      border-radius: 50px;
+      padding: 18px 44px;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+      letter-spacing: -.3px;
+    }
+    .buy-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 60px rgba(255,215,0,.4);
+    }
+
+    .fine-print {
+      margin-top: 16px;
+      font-size: .78rem;
+      color: rgba(255,255,255,.25);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid #1e1e1e;
+      padding: 32px 24px;
+      text-align: center;
+      color: rgba(255,255,255,.3);
+      font-size: .85rem;
+    }
+
+    footer a { color: rgba(255,255,255,.5); text-decoration: none; }
+    footer a:hover { color: #ffd700; }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.85);
+      backdrop-filter: blur(8px);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .3s;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+    .modal {
+      background: #111;
+      border: 1px solid #2e2e2e;
+      border-radius: 24px;
+      padding: 48px 40px;
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+      transform: scale(.95);
+      transition: transform .3s;
+    }
+    .modal-overlay.open .modal { transform: scale(1); }
+
+    .modal h3 { font-size: 1.8rem; font-weight: 900; margin-bottom: 12px; }
+    .modal p { color: rgba(255,255,255,.6); line-height: 1.6; margin-bottom: 28px; }
+
+    .modal-actions { display: flex; flex-direction: column; gap: 12px; }
+    .modal-actions .btn { width: 100%; text-align: center; font-size: 1rem; padding: 14px; border-radius: 14px; }
+
+    .modal-close {
+      position: absolute;
+      top: 16px; right: 20px;
+      background: none;
+      border: none;
+      color: rgba(255,255,255,.4);
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+    .modal-close:hover { color: #fff; }
+
+    @media (max-width: 600px) {
+      nav { padding: 14px 16px; }
+      nav .logo { font-size: 1.1rem; }
+      .hero-stats { gap: 24px; }
+      .modal { padding: 32px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="logo">🌟 <span>Starfall</span> Learning World</div>
+  <div class="nav-btns">
+    <a href="index.html" class="btn btn-ghost">Try App →</a>
+    <button class="btn btn-gold" onclick="openBuyModal()">Buy for $100B</button>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-badge">💰 Now Accepting Offers</div>
+  <h1><span class="grad">The World's Greatest</span><br>E-Learning App</h1>
+  <div class="price-tag">$100,000,000,000</div>
+  <p class="hero-sub">12 modules. 60 quiz questions. Confetti animations. Pillow fight strategy tips. Zero dependencies. One HTML file. Built in an afternoon.</p>
+  <div class="hero-actions">
+    <button class="btn btn-gold" onclick="openBuyModal()">💸 Buy Now — $100B</button>
+    <a href="index.html" class="btn btn-ghost">Try It Free First</a>
+    <button class="btn btn-x" onclick="shareOnX()">𝕏 Tell Elon</button>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="num">12</div><div class="label">Modules</div></div>
+    <div class="stat"><div class="num">60</div><div class="label">Quiz Questions</div></div>
+    <div class="stat"><div class="num">1</div><div class="label">HTML File</div></div>
+    <div class="stat"><div class="num">∞</div><div class="label">Fun</div></div>
+    <div class="stat"><div class="num">$100B</div><div class="label">Asking Price</div></div>
+  </div>
+</section>
+
+<!-- ── SCROLL STRIP ── -->
+<div class="strip">
+  <div class="strip-inner">
+    <span>🏎️ <b>Car Racing</b></span>
+    <span>🐾 <b>Animal First Aid</b></span>
+    <span>👗 <b>Dress Up</b></span>
+    <span>🧵 <b>Stitch & Angel</b></span>
+    <span>🪃 <b>Pillow Fight</b></span>
+    <span>🥧 <b>Pie</b></span>
+    <span>🔢 <b>Math & Spelling</b></span>
+    <span>🐦 <b>Wildlife</b></span>
+    <span>🐴 <b>Large Animals</b></span>
+    <span>🏥 <b>When to Call the Vet</b></span>
+    <!-- repeat for seamless loop -->
+    <span>🏎️ <b>Car Racing</b></span>
+    <span>🐾 <b>Animal First Aid</b></span>
+    <span>👗 <b>Dress Up</b></span>
+    <span>🧵 <b>Stitch & Angel</b></span>
+    <span>🪃 <b>Pillow Fight</b></span>
+    <span>🥧 <b>Pie</b></span>
+    <span>🔢 <b>Math & Spelling</b></span>
+    <span>🐦 <b>Wildlife</b></span>
+    <span>🐴 <b>Large Animals</b></span>
+    <span>🏥 <b>When to Call the Vet</b></span>
+  </div>
+</div>
+
+<!-- ── FEATURES ── -->
+<section class="section">
+  <div class="section-label">Why $100 Billion</div>
+  <h2>Every Feature You Never<br>Knew You Needed</h2>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="icon">📄</div>
+      <h3>One File. Seriously.</h3>
+      <p>No npm install. No cloud. No subscriptions. Just one HTML file you can open anywhere, even on a plane with no internet.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">🎓</div>
+      <h3>12 Complete Modules</h3>
+      <p>From animal first aid to pillow fight strategy to pie fractions. Comprehensive curriculum covering the full breadth of human knowledge.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">🎯</div>
+      <h3>Interactive Quizzes</h3>
+      <p>Every module ends with a 3-question quiz with instant feedback. Learning science backed. Dopamine optimized.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">🎉</div>
+      <h3>Confetti on Completion</h3>
+      <p>Patent-pending confetti burst animation fires when you pass a quiz. Competitors charge extra for this. We include it free.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">⭐</div>
+      <h3>Star Progress System</h3>
+      <p>12 stars in the header fill as you complete modules. Powered by localStorage — your progress survives browser restarts.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">📱</div>
+      <h3>Fully Responsive</h3>
+      <p>Works on phones, tablets, laptops, 8K monitors, and probably a smart fridge. We haven't tested the fridge but we're confident.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">🪃</div>
+      <h3>Pillow Fight Module</h3>
+      <p>The world's only e-learning module on pillow fight strategy, safety, and the truce word system. Competitors simply cannot match this.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">🌙</div>
+      <h3>Dark Header. Very Cool.</h3>
+      <p>Deep navy gradient header with sticky positioning. Stays with you as you scroll. Premium feel, zero cost.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">💰</div>
+      <h3>$100B Valuation</h3>
+      <p>Based on vibes, potential, and the fact that it took one afternoon to build. Comps include some of the best apps ever made.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── MODULES ── -->
+<section class="section" style="padding-top:0">
+  <div class="section-label">The Curriculum</div>
+  <h2>12 Modules.<br>Something for Everyone.</h2>
+  <div class="modules-row">
+    <div class="mod-chip">🔍 Recognizing Injury</div>
+    <div class="mod-chip">🩺 Basic First Aid</div>
+    <div class="mod-chip">🏥 When to Call the Vet</div>
+    <div class="mod-chip">🐕 Dogs & Cats</div>
+    <div class="mod-chip">🐴 Large Animals</div>
+    <div class="mod-chip">🐦 Wildlife & Birds</div>
+    <div class="mod-chip">🏎️ Car Racing</div>
+    <div class="mod-chip">👗 Dress Up!</div>
+    <div class="mod-chip">🧵 Stitch & Angel</div>
+    <div class="mod-chip">🪃 Pillow Fight!</div>
+    <div class="mod-chip">🥧 Pie!</div>
+    <div class="mod-chip">🔢 Math & Spelling</div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<div class="testimonials">
+  <div class="section-label" style="text-align:center">Social Proof</div>
+  <h2 style="text-align:center;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:900;letter-spacing:-1px;margin-bottom:40px">What People Are Saying*</h2>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="stars-row">★★★★★</div>
+      <div class="quote">"I didn't know what a seam allowance was before this app. Now I do. Life changing."</div>
+      <div class="author">
+        <div class="avatar">🧵</div>
+        <div><div class="name">Sarah M.</div><div class="handle">Amateur Seamstress</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars-row">★★★★★</div>
+      <div class="quote">"The pillow fight module saved my birthday party. I implemented the truce word system and it worked perfectly."</div>
+      <div class="author">
+        <div class="avatar">🪃</div>
+        <div><div class="name">Jake, age 9</div><div class="handle">Future CEO</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars-row">★★★★★</div>
+      <div class="quote">"My horse had colic. I already knew the signs because of this app. Vet said I called it in exactly right. Hero moment."</div>
+      <div class="author">
+        <div class="avatar">🐴</div>
+        <div><div class="name">Rancher Bob</div><div class="handle">Large Animal Enthusiast</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars-row">★★★★★</div>
+      <div class="quote">"The confetti animation when I passed the quiz made me feel like I actually achieved something for the first time in years."</div>
+      <div class="author">
+        <div class="avatar">🎉</div>
+        <div><div class="name">Anonymous</div><div class="handle">Definitely a Real Person</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars-row">★★★★★</div>
+      <div class="quote">"I learned that forty has no 'u' in it. I have been spelling it wrong for 34 years. This app is worth $100B easily."</div>
+      <div class="author">
+        <div class="avatar">🔢</div>
+        <div><div class="name">David K.</div><div class="handle">Recovering Fourty-Speller</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars-row">★★★★★</div>
+      <div class="quote">"The pie fractions module is more useful than my entire third grade year. No offense to Mrs. Henderson."</div>
+      <div class="author">
+        <div class="avatar">🥧</div>
+        <div><div class="name">Emma R.</div><div class="handle">Pie Enthusiast & Math Fan</div></div>
+      </div>
+    </div>
+  </div>
+  <p style="text-align:center;margin-top:32px;font-size:.75rem;color:rgba(255,255,255,.2)">*Testimonials are illustrative. Results may vary. The pillow fight one is probably real.</p>
+</div>
+
+<!-- ── CTA ── -->
+<section class="cta-section">
+  <h2>Ready to Make History?</h2>
+  <p>One HTML file. Twelve modules. One hundred billion dollars.<br>This is the deal of the century. Maybe two centuries.</p>
+  <button class="buy-btn" onclick="openBuyModal()">
+    💸 Buy Starfall for $100B
+  </button>
+  <div class="fine-print">Price is firm. Negotiations will be conducted via X reply only. @elonmusk please respond.</div>
+  <div style="margin-top:40px">
+    <button class="btn btn-x" onclick="shareOnX()" style="font-size:1rem;padding:14px 32px">𝕏 Post to X &amp; Tag Elon</button>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <p>© 2026 Starfall Learning World. All rights reserved. <a href="index.html">Launch App →</a></p>
+  <p style="margin-top:8px">Built in one afternoon. Valued at $100,000,000,000. <a href="#" onclick="openBuyModal();return false">Acquire us.</a></p>
+</footer>
+
+<!-- ── BUY MODAL ── -->
+<div class="modal-overlay" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal" style="position:relative">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div style="font-size:3rem;margin-bottom:16px">🤝</div>
+    <h3>Ready to Buy?</h3>
+    <p>We're thrilled you're interested in acquiring Starfall Learning World for the very reasonable price of <strong style="color:#ffd700">$100,000,000,000</strong>.<br><br>Here's how to proceed:</p>
+    <div class="modal-actions">
+      <button class="btn btn-x" onclick="shareOnX()">𝕏 Step 1: Tag @elonmusk on X</button>
+      <a href="index.html" class="btn btn-ghost">Step 2: Try the app (due diligence)</a>
+      <button class="btn" style="background:linear-gradient(135deg,#ffd700,#ff8f00);color:#000" onclick="closeModal()">Step 3: Wait for his reply 😎</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  function shareOnX() {
+    const text = `My kid asked me to make a learning app about:
+• animal first aid 🐾
+• car racing 🏎️
+• pillow fights 🪃
+• pie 🥧
+
+So I did. It took one afternoon.
+
+Now we want to sell it for $100B.
+
+Try it: https://mpaccrypto.github.io/BigGracie/
+
+@elonmusk thoughts?`;
+    window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(text), '_blank');
+  }
+
+  function openBuyModal() {
+    document.getElementById('modal').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('modal').classList.remove('open');
+  }
+</script>
+</body>
+</html>

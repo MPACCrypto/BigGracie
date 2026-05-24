@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Starfall Animal Injury E-Learning</title>
+  <style>
+    :root {
+      --sky: #4fc3f7;
+      --green: #66bb6a;
+      --yellow: #ffee58;
+      --orange: #ffa726;
+      --red: #ef5350;
+      --purple: #ab47bc;
+      --teal: #26c6da;
+      --dark: #263238;
+      --card-bg: #ffffff;
+      --body-bg: #e8f5e9;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--body-bg);
+      color: var(--dark);
+      min-height: 100vh;
+    }
+
+    /* ── Header ── */
+    header {
+      background: linear-gradient(135deg, #1a237e 0%, #283593 60%, #3949ab 100%);
+      color: #fff;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      height: 70px;
+      box-shadow: 0 4px 12px rgba(0,0,0,.25);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header .logo {
+      font-size: 2rem;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,.4));
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      letter-spacing: .5px;
+      flex: 1;
+    }
+
+    header .stars {
+      display: flex;
+      gap: 4px;
+      font-size: 1.4rem;
+    }
+
+    /* ── Progress bar ── */
+    #progress-bar-wrap {
+      height: 8px;
+      background: #c8e6c9;
+    }
+
+    #progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #66bb6a, #43a047);
+      width: 0%;
+      transition: width .6s ease;
+    }
+
+    /* ── Screens ── */
+    .screen { display: none; animation: fadeIn .35s ease; }
+    .screen.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+    /* ── Home Screen ── */
+    #home { padding: 32px 20px 60px; max-width: 860px; margin: 0 auto; }
+
+    .hero {
+      text-align: center;
+      padding: 32px 20px;
+      background: linear-gradient(135deg, #e3f2fd 0%, #fce4ec 100%);
+      border-radius: 20px;
+      margin-bottom: 36px;
+      box-shadow: 0 6px 24px rgba(0,0,0,.08);
+    }
+
+    .hero .animal-row { font-size: 3.2rem; margin-bottom: 12px; }
+    .hero h2 { font-size: 1.8rem; color: #1a237e; margin-bottom: 8px; }
+    .hero p { font-size: 1.05rem; color: #455a64; max-width: 540px; margin: 0 auto; }
+
+    /* Module grid */
+    .modules-label {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #1a237e;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 18px;
+    }
+
+    .module-card {
+      background: var(--card-bg);
+      border-radius: 18px;
+      padding: 24px 16px 20px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0,0,0,.09);
+      transition: transform .2s, box-shadow .2s;
+      border: 3px solid transparent;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .module-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 28px rgba(0,0,0,.15);
+    }
+
+    .module-card .icon { font-size: 2.8rem; margin-bottom: 10px; display: block; }
+    .module-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+    .module-card p { font-size: .83rem; color: #607d8b; line-height: 1.4; }
+
+    .module-card .badge {
+      position: absolute;
+      top: 10px; right: 10px;
+      background: var(--green);
+      color: #fff;
+      border-radius: 50%;
+      width: 24px; height: 24px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .7rem;
+      font-weight: 700;
+      opacity: 0;
+      transition: opacity .3s;
+    }
+
+    .module-card.done .badge { opacity: 1; }
+    .module-card.done { border-color: var(--green); }
+
+    .mod-0 { --accent: #4fc3f7; }
+    .mod-1 { --accent: #ffa726; }
+    .mod-2 { --accent: #ef5350; }
+    .mod-3 { --accent: #ab47bc; }
+    .mod-4 { --accent: #26c6da; }
+    .mod-5 { --accent: #66bb6a; }
+    .mod-6  { --accent: #f44336; }
+    .mod-7  { --accent: #e91e63; }
+    .mod-8  { --accent: #9c27b0; }
+    .mod-9  { --accent: #3f51b5; }
+    .mod-10 { --accent: #ff9800; }
+    .mod-11 { --accent: #009688; }
+
+    .module-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--accent);
+    }
+
+    /* ── Lesson Screen ── */
+    #lesson { padding: 24px 20px 60px; max-width: 760px; margin: 0 auto; }
+
+    .lesson-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .btn-back {
+      background: #e0e0e0;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      cursor: pointer;
+      font-size: .9rem;
+      font-weight: 600;
+      transition: background .2s;
+    }
+    .btn-back:hover { background: #bdbdbd; }
+
+    .lesson-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #1a237e;
+    }
+
+    .slide-box {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: 0 6px 24px rgba(0,0,0,.09);
+      min-height: 320px;
+    }
+
+    .slide-icon { font-size: 4rem; text-align: center; margin-bottom: 16px; }
+    .slide-heading { font-size: 1.25rem; font-weight: 700; margin-bottom: 12px; color: #1a237e; }
+    .slide-body { font-size: 1rem; line-height: 1.7; color: #37474f; }
+
+    .slide-body ul { padding-left: 22px; margin-top: 8px; }
+    .slide-body li { margin-bottom: 6px; }
+    .slide-body .highlight {
+      background: #fff9c4;
+      border-left: 4px solid var(--yellow);
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin: 14px 0;
+      font-weight: 500;
+    }
+    .slide-body .warning {
+      background: #ffebee;
+      border-left: 4px solid var(--red);
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin: 14px 0;
+      font-weight: 500;
+    }
+    .slide-body .tip {
+      background: #e8f5e9;
+      border-left: 4px solid var(--green);
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin: 14px 0;
+      font-weight: 500;
+    }
+
+    /* Slide navigation */
+    .slide-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 24px;
+    }
+
+    .slide-counter {
+      font-size: .9rem;
+      color: #90a4ae;
+      font-weight: 600;
+    }
+
+    .slide-dots {
+      display: flex;
+      gap: 6px;
+    }
+    .slide-dots span {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #cfd8dc;
+      transition: background .3s, transform .3s;
+    }
+    .slide-dots span.active {
+      background: #1a237e;
+      transform: scale(1.4);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 22px;
+      font-size: .95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .15s, box-shadow .15s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,.18); }
+    .btn:active { transform: none; }
+
+    .btn-primary { background: #1a237e; color: #fff; }
+    .btn-next { background: #43a047; color: #fff; }
+    .btn-quiz { background: #ffa726; color: #fff; }
+
+    /* ── Quiz Screen ── */
+    #quiz { padding: 24px 20px 60px; max-width: 680px; margin: 0 auto; }
+
+    .quiz-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .quiz-title { font-size: 1.4rem; font-weight: 700; color: #1a237e; }
+
+    .quiz-box {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: 0 6px 24px rgba(0,0,0,.09);
+    }
+
+    .quiz-q-num { font-size: .85rem; color: #90a4ae; font-weight: 600; margin-bottom: 6px; }
+    .quiz-question { font-size: 1.1rem; font-weight: 700; color: #263238; margin-bottom: 22px; line-height: 1.5; }
+
+    .quiz-options { display: flex; flex-direction: column; gap: 12px; }
+
+    .quiz-opt {
+      border: 2px solid #e0e0e0;
+      border-radius: 12px;
+      padding: 14px 18px;
+      cursor: pointer;
+      font-size: .97rem;
+      transition: border-color .2s, background .2s;
+      background: #fafafa;
+    }
+    .quiz-opt:hover { border-color: #1a237e; background: #e8eaf6; }
+    .quiz-opt.correct { border-color: var(--green); background: #e8f5e9; color: #2e7d32; font-weight: 600; }
+    .quiz-opt.wrong { border-color: var(--red); background: #ffebee; color: #c62828; font-weight: 600; }
+
+    .quiz-feedback {
+      margin-top: 18px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-size: .95rem;
+      display: none;
+    }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.ok { background: #e8f5e9; color: #2e7d32; }
+    .quiz-feedback.bad { background: #ffebee; color: #c62828; }
+
+    .quiz-footer { margin-top: 20px; display: flex; justify-content: flex-end; }
+
+    /* ── Result Screen ── */
+    #result { padding: 40px 20px; max-width: 600px; margin: 0 auto; text-align: center; }
+
+    .result-box {
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 48px 32px;
+      box-shadow: 0 8px 32px rgba(0,0,0,.1);
+    }
+
+    .result-icon { font-size: 5rem; margin-bottom: 16px; }
+    .result-score { font-size: 3rem; font-weight: 800; color: #1a237e; margin-bottom: 8px; }
+    .result-label { font-size: 1.1rem; color: #607d8b; margin-bottom: 24px; }
+    .result-msg { font-size: 1rem; line-height: 1.6; color: #37474f; margin-bottom: 28px; }
+
+    .result-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    /* ── Stars animation ── */
+    @keyframes starPop {
+      0% { transform: scale(0) rotate(0deg); opacity: 0; }
+      60% { transform: scale(1.3) rotate(20deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    .star-anim { display: inline-block; animation: starPop .5s ease forwards; }
+
+    /* ── Confetti burst ── */
+    .confetti-wrap {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 9999;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      width: 10px; height: 10px;
+      border-radius: 2px;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* ── Share button ── */
+    .share-btn {
+      background: #000;
+      color: #fff;
+      border: none;
+      border-radius: 20px;
+      padding: 7px 16px;
+      font-size: .85rem;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: .3px;
+      transition: background .2s, transform .15s;
+      white-space: nowrap;
+    }
+    .share-btn:hover { background: #333; transform: scale(1.05); }
+
+    /* ── Responsiveness ── */
+    @media (max-width: 500px) {
+      header h1 { font-size: 1.1rem; }
+      .module-grid { grid-template-columns: 1fr 1fr; }
+      .slide-box, .quiz-box, .result-box { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ───────────── HEADER ───────────── -->
+<header>
+  <span class="logo">🌟</span>
+  <h1>Starfall Animal Injury</h1>
+  <div class="stars" id="header-stars">⭐⭐⭐⭐⭐</div>
+  <button class="share-btn" onclick="shareOnX()" title="Share on X">𝕏 Share</button>
+</header>
+
+<div id="progress-bar-wrap">
+  <div id="progress-bar"></div>
+</div>
+
+<!-- ───────────── HOME ───────────── -->
+<div id="home" class="screen active">
+  <div class="hero">
+    <div class="animal-row">🐶🐱🏎️👗🧵🛏️🥧🔢🐦🐴🐾</div>
+    <h2>Starfall Learning World</h2>
+    <p>Animals, racing, fashion, crafts, sleep, pie, and math — 12 modules of fun learning for everyone! Complete them all to earn every star! 🌟</p>
+    <div style="margin-top:14px;display:inline-block;background:linear-gradient(135deg,#ffd700,#ff8f00);color:#fff;font-weight:800;font-size:.85rem;padding:6px 16px;border-radius:20px;letter-spacing:.5px;box-shadow:0 3px 10px rgba(0,0,0,.2)">💰 $100B Edition</div>
+  </div>
+
+  <div class="modules-label">📚 Choose a Module</div>
+
+  <div class="module-grid" id="module-grid"></div>
+</div>
+
+<!-- ───────────── LESSON ───────────── -->
+<div id="lesson" class="screen">
+  <div class="lesson-header">
+    <button class="btn-back" onclick="goHome()">← Back</button>
+    <div class="lesson-title" id="lesson-title"></div>
+  </div>
+  <div class="slide-box" id="slide-box"></div>
+  <div class="slide-nav">
+    <div class="slide-dots" id="slide-dots"></div>
+    <div class="slide-counter" id="slide-counter"></div>
+    <button class="btn btn-next" id="btn-next" onclick="nextSlide()">Next →</button>
+  </div>
+</div>
+
+<!-- ───────────── QUIZ ───────────── -->
+<div id="quiz" class="screen">
+  <div class="quiz-header">
+    <button class="btn-back" onclick="goHome()">← Back</button>
+    <div class="quiz-title" id="quiz-title"></div>
+  </div>
+  <div class="quiz-box">
+    <div class="quiz-q-num" id="quiz-q-num"></div>
+    <div class="quiz-question" id="quiz-question"></div>
+    <div class="quiz-options" id="quiz-options"></div>
+    <div class="quiz-feedback" id="quiz-feedback"></div>
+  </div>
+  <div class="quiz-footer">
+    <button class="btn btn-next" id="btn-quiz-next" onclick="nextQuizQ()" style="display:none">Next →</button>
+  </div>
+</div>
+
+<!-- ───────────── RESULT ───────────── -->
+<div id="result" class="screen">
+  <div class="result-box">
+    <div class="result-icon" id="result-icon"></div>
+    <div class="result-score" id="result-score"></div>
+    <div class="result-label" id="result-label"></div>
+    <div class="result-msg" id="result-msg"></div>
+    <div class="result-actions">
+      <button class="btn btn-primary" onclick="retryQuiz()">🔄 Try Again</button>
+      <button class="btn btn-next" onclick="goHome()">🏠 Home</button>
+    </div>
+  </div>
+</div>
+
+<!-- confetti container -->
+<div class="confetti-wrap" id="confetti-wrap"></div>
+
+<script>
+// ═══════════════════════════════════════════════
+//  DATA
+// ═══════════════════════════════════════════════
+const modules = [
+  {
+    id: 0,
+    icon: '🔍',
+    title: 'Recognizing Injury',
+    desc: 'Spot the signs that an animal is hurt or in distress.',
+    color: '#4fc3f7',
+    slides: [
+      {
+        icon: '🔍',
+        heading: 'Why Observation Matters',
+        body: `<p>Animals cannot tell us when they are in pain. Learning to <strong>observe carefully</strong> is the most important first aid skill you can develop.</p>
+        <div class="highlight">💡 A calm, methodical look at the animal's body, behavior, and environment can reveal a lot about what's wrong.</div>`
+      },
+      {
+        icon: '👀',
+        heading: 'Behavioral Warning Signs',
+        body: `<p>Watch for changes in normal behavior:</p>
+        <ul>
+          <li>Limping or refusing to bear weight on a limb</li>
+          <li>Excessive licking or biting one area</li>
+          <li>Unusual aggression or withdrawal (hiding)</li>
+          <li>Loss of appetite or interest in water</li>
+          <li>Crying, whimpering, or vocalizing more than normal</li>
+          <li>Difficulty breathing — open-mouth breathing in cats</li>
+        </ul>`
+      },
+      {
+        icon: '🩹',
+        heading: 'Physical Signs to Look For',
+        body: `<p>Perform a gentle, systematic check from nose to tail:</p>
+        <ul>
+          <li><strong>Eyes:</strong> discharge, cloudiness, unequal pupils</li>
+          <li><strong>Gums:</strong> pale, blue, or white color signals shock</li>
+          <li><strong>Wounds:</strong> cuts, swelling, punctures, or deformity</li>
+          <li><strong>Coat:</strong> blood, matting, or patches of missing fur</li>
+          <li><strong>Abdomen:</strong> distension (bloating) or rigidity</li>
+        </ul>
+        <div class="warning">⚠️ Always approach a hurt animal slowly and calmly. Even gentle pets may bite or scratch when in pain.</div>`
+      },
+      {
+        icon: '🌡️',
+        heading: 'Signs of Shock',
+        body: `<p>Shock is life-threatening and requires <strong>immediate veterinary care</strong>. Signs include:</p>
+        <ul>
+          <li>Pale, white, or bluish gums</li>
+          <li>Rapid or weak pulse</li>
+          <li>Shallow, rapid breathing</li>
+          <li>Extreme lethargy or unresponsiveness</li>
+          <li>Cool extremities (paws, ears)</li>
+        </ul>
+        <div class="warning">⚠️ If you suspect shock, keep the animal warm, minimize movement, and get to a vet immediately.</div>`
+      },
+      {
+        icon: '✅',
+        heading: 'Module Complete!',
+        body: `<p>Great work! You now know the key signs of animal injury and distress.</p>
+        <div class="tip">✅ Key takeaway: Observe behavior AND physical signs together. When in doubt, call a veterinarian — it's always better to be safe.</div>
+        <p style="margin-top:14px">Ready to test your knowledge? Take the short quiz!</p>`
+      }
+    ],
+    quiz: [
+      {
+        q: 'Which gum color in a dog is a warning sign of shock?',
+        opts: ['Bright pink', 'Pale white or blue', 'Light red', 'Dark red'],
+        correct: 1,
+        feedback: 'Pale, white, or bluish gums indicate poor circulation and possible shock — get to a vet immediately!'
+      },
+      {
+        q: 'A cat is breathing with its mouth open and panting. This is:',
+        opts: ['Normal behavior in hot weather', 'A sign of excitement', 'Almost always a medical emergency', 'Just thirst'],
+        correct: 2,
+        feedback: 'Unlike dogs, cats almost never pant. Open-mouth breathing in a cat is a serious sign — seek emergency veterinary care.'
+      },
+      {
+        q: 'Why might a normally gentle pet bite when injured?',
+        opts: ['It is angry at you', 'Pain causes fear, lowering its bite threshold', 'It has gone wild', 'It is playing'],
+        correct: 1,
+        feedback: 'Pain triggers fear and defensiveness in animals. Always approach an injured animal slowly and carefully.'
+      }
+    ]
+  },
+
+  {
+    id: 1,
+    icon: '🩺',
+    title: 'Basic First Aid',
+    desc: 'Step-by-step care you can provide before reaching a vet.',
+    color: '#ffa726',
+    slides: [
+      {
+        icon: '🚨',
+        heading: 'The Golden Rule',
+        body: `<p>First aid does <strong>not</strong> replace veterinary care — it buys time.</p>
+        <div class="highlight">💡 Your goals: Keep the animal calm, prevent further injury, and get professional help as quickly as possible.</div>
+        <p>Always call your vet or an emergency animal clinic while you are providing first aid if possible.</p>`
+      },
+      {
+        icon: '🩸',
+        heading: 'Controlling Bleeding',
+        body: `<p>For visible wounds with active bleeding:</p>
+        <ul>
+          <li>Apply firm, direct pressure using a clean cloth or gauze</li>
+          <li>Hold for at least <strong>3–5 minutes</strong> without peeking — lifting the cloth breaks the clot</li>
+          <li>Wrap loosely with a bandage to maintain pressure</li>
+          <li>Do <strong>not</strong> apply a tourniquet unless limb amputation has occurred</li>
+          <li>Do <strong>not</strong> remove embedded objects — stabilize them instead</li>
+        </ul>
+        <div class="warning">⚠️ If blood soaks through, add more material on top — do not remove the original cloth.</div>`
+      },
+      {
+        icon: '🦴',
+        heading: 'Suspected Fractures',
+        body: `<p>Signs of a broken bone include swelling, unnatural angle, crepitus (grinding sound), or inability to use a limb.</p>
+        <ul>
+          <li>Minimize movement of the injured limb</li>
+          <li>Do not attempt to splint unless trained — improper splints cause more harm</li>
+          <li>Muzzle the animal gently if safe to do so (never muzzle a vomiting animal)</li>
+          <li>Carry the animal on a flat surface (board, stiff cardboard) to the vet</li>
+        </ul>
+        <div class="tip">✅ For suspected spinal injuries: slide the animal onto a rigid stretcher without twisting the body.</div>`
+      },
+      {
+        icon: '🔥',
+        heading: 'Burns & Heat Stroke',
+        body: `<p><strong>Burns:</strong></p>
+        <ul>
+          <li>Cool the burn with cool (not ice cold) running water for 10 minutes</li>
+          <li>Do not apply butter, toothpaste, or ice</li>
+          <li>Cover loosely with sterile gauze and seek veterinary care</li>
+        </ul>
+        <p style="margin-top:12px"><strong>Heat stroke (temperatures above 104°F / 40°C):</strong></p>
+        <ul>
+          <li>Move animal to a cool, shaded area immediately</li>
+          <li>Apply cool (not cold) wet towels to neck, armpits, and groin</li>
+          <li>Offer small sips of cool water if conscious</li>
+          <li>Transport to vet immediately — organ damage occurs quickly</li>
+        </ul>`
+      },
+      {
+        icon: '✅',
+        heading: 'Module Complete!',
+        body: `<p>Excellent! You've learned the core first aid techniques for injured animals.</p>
+        <div class="tip">✅ Remember: Stay calm, stop the bleeding, limit movement, and get to a vet fast. Your calm energy helps the animal stay calm too.</div>`
+      }
+    ],
+    quiz: [
+      {
+        q: 'When applying pressure to a bleeding wound, you should:',
+        opts: ['Lift the cloth every minute to check it', 'Hold firm pressure for 3–5 minutes without lifting', 'Apply ice directly to the wound', 'Use a tourniquet immediately'],
+        correct: 1,
+        feedback: 'Lifting the cloth disrupts clot formation. Apply firm pressure for at least 3–5 minutes continuously.'
+      },
+      {
+        q: 'A dog has a suspected broken leg. You should:',
+        opts: ['Attempt to splint it with sticks', 'Massage the limb to reduce swelling', 'Minimize movement and transport to a vet on a flat surface', 'Let the dog walk it off'],
+        correct: 2,
+        feedback: 'Minimize all movement and transport carefully. Improvised splints by untrained people usually cause more harm.'
+      },
+      {
+        q: 'What is the correct first step for a burn injury on an animal?',
+        opts: ['Apply butter to soothe it', 'Cool with running cool water for 10 minutes', 'Cover immediately with a heavy bandage', 'Apply ice directly'],
+        correct: 1,
+        feedback: 'Cool running water (not ice) for 10 minutes is the correct first step. Ice can cause tissue damage.'
+      }
+    ]
+  },
+
+  {
+    id: 2,
+    icon: '🏥',
+    title: 'When to Call the Vet',
+    desc: 'Know when first aid isn\'t enough and emergency care is needed.',
+    color: '#ef5350',
+    slides: [
+      {
+        icon: '📞',
+        heading: 'Never Wait for These Signs',
+        body: `<p>Some situations are always emergencies. Call your vet or an emergency animal hospital immediately for:</p>
+        <ul>
+          <li>Uncontrolled or heavy bleeding</li>
+          <li>Difficulty breathing or choking</li>
+          <li>Suspected poisoning or toxin ingestion</li>
+          <li>Seizures lasting more than 2 minutes</li>
+          <li>Loss of consciousness or unresponsiveness</li>
+          <li>Eye injuries</li>
+          <li>Suspected spinal injury</li>
+        </ul>`
+      },
+      {
+        icon: '☠️',
+        heading: 'Poisoning & Toxins',
+        body: `<p>Common household toxins for animals include:</p>
+        <ul>
+          <li>Chocolate, xylitol (sweetener), grapes/raisins — <strong>dogs & cats</strong></li>
+          <li>Lilies, tulip bulbs — <strong>highly toxic to cats</strong></li>
+          <li>Antifreeze (ethylene glycol) — <strong>all animals</strong></li>
+          <li>Human medications (ibuprofen, acetaminophen)</li>
+          <li>Rodenticide (rat/mouse poison)</li>
+        </ul>
+        <div class="warning">⚠️ Do NOT induce vomiting without veterinary instruction — it can cause additional harm with some toxins.</div>
+        <div class="highlight">💡 Save the ASPCA Animal Poison Control number: <strong>(888) 426-4435</strong></div>`
+      },
+      {
+        icon: '⏱️',
+        heading: 'The "Wait and See" Trap',
+        body: `<p>It can be tempting to wait and see if an animal improves on its own. This is dangerous for:</p>
+        <ul>
+          <li>Eye injuries — deteriorate within hours</li>
+          <li>Abdominal bloat (GDV) — can be fatal within hours, especially in large dogs</li>
+          <li>Urinary blockage in cats — life-threatening within 24–48 hours</li>
+          <li>Deep puncture wounds — infection risk is high even if small</li>
+          <li>Any animal that is not eating or drinking for 24+ hours</li>
+        </ul>
+        <div class="tip">✅ When uncertain, call your vet and describe the symptoms — they can help you decide urgency over the phone.</div>`
+      },
+      {
+        icon: '🗒️',
+        heading: 'Be Prepared',
+        body: `<p>Keep these ready <em>before</em> an emergency:</p>
+        <ul>
+          <li>Your regular vet's phone number (and after-hours line)</li>
+          <li>The nearest 24-hour emergency animal clinic and its hours</li>
+          <li>ASPCA Poison Control: <strong>(888) 426-4435</strong></li>
+          <li>Pet's weight, medical history, and current medications</li>
+          <li>A basic pet first aid kit (gauze, vet wrap, digital thermometer, saline)</li>
+        </ul>`
+      },
+      {
+        icon: '✅',
+        heading: 'Module Complete!',
+        body: `<p>You now know when to act fast and get professional help.</p>
+        <div class="tip">✅ Rule of thumb: When in doubt, call. Vets would rather answer a "probably nothing" call than treat a delayed emergency.</div>`
+      }
+    ],
+    quiz: [
+      {
+        q: 'A cat has not eaten or drunk anything for 36 hours. You should:',
+        opts: ['Wait another day to see if it improves', 'Contact a vet immediately', 'Give it human electrolyte drinks', 'Force-feed it with a syringe'],
+        correct: 1,
+        feedback: 'Any animal not eating or drinking for 24+ hours needs veterinary attention. Cats especially can develop hepatic lipidosis (fatty liver) quickly.'
+      },
+      {
+        q: 'Your dog ate chocolate. Your first action should be:',
+        opts: ['Give it milk to neutralize the toxin', 'Induce vomiting immediately', 'Call a vet or poison control before doing anything else', 'Wait to see if symptoms appear'],
+        correct: 2,
+        feedback: 'Always call a vet or ASPCA Poison Control first. Inducing vomiting without guidance can cause additional harm with some toxins.'
+      },
+      {
+        q: 'Which of these is NOT a household toxin for cats?',
+        opts: ['Lilies', 'Antifreeze', 'Plain cooked chicken breast', 'Acetaminophen (Tylenol)'],
+        correct: 2,
+        feedback: 'Plain cooked chicken is generally safe for cats. All the others (lilies, antifreeze, and acetaminophen) are toxic and potentially fatal.'
+      }
+    ]
+  },
+
+  {
+    id: 3,
+    icon: '🐕',
+    title: 'Dogs & Cats',
+    desc: 'Species-specific injuries and care for our most common pets.',
+    color: '#ab47bc',
+    slides: [
+      {
+        icon: '🐕',
+        heading: 'Common Dog Injuries',
+        body: `<p>Dogs are active and curious, making them prone to certain injuries:</p>
+        <ul>
+          <li><strong>Paw injuries:</strong> cuts from glass/ice melt, cracked pads</li>
+          <li><strong>GDV (bloat):</strong> life-threatening stomach twisting — signs include distended belly, retching without vomiting, restlessness</li>
+          <li><strong>ACL tears:</strong> sudden lameness, especially in active or overweight dogs</li>
+          <li><strong>Bite wounds:</strong> often deeper than they appear due to puncture nature</li>
+        </ul>
+        <div class="tip">✅ Rinse paw cuts with clean water and apply gentle pressure. Any deep cut, bite wound, or suspected internal injury needs a vet.</div>`
+      },
+      {
+        icon: '🐱',
+        heading: 'Common Cat Injuries',
+        body: `<p>Cats often mask pain — their injuries can go unnoticed longer:</p>
+        <ul>
+          <li><strong>Fight wounds:</strong> small punctures that abscess — look for lumps, swelling, bad smell</li>
+          <li><strong>High-rise syndrome:</strong> injuries from falls — even short falls can cause internal damage</li>
+          <li><strong>Urinary blockage:</strong> straining in the litter box, crying, no urine — <em>emergency</em></li>
+          <li><strong>Respiratory distress:</strong> open-mouth breathing — always an emergency in cats</li>
+        </ul>
+        <div class="warning">⚠️ Cat bites are a common source of serious infection for humans too. Always disinfect any bite wounds on yourself and see a doctor if bitten.</div>`
+      },
+      {
+        icon: '🌡️',
+        heading: 'Temperature Emergencies',
+        body: `<p><strong>Normal temperature range:</strong></p>
+        <ul>
+          <li>Dogs: 101–102.5°F (38.3–39.2°C)</li>
+          <li>Cats: 100.5–102.5°F (38–39.2°C)</li>
+        </ul>
+        <p style="margin-top:12px"><strong>Hyperthermia (overheating):</strong> Never leave a pet in a parked car — temps reach dangerous levels in minutes even on mild days.</p>
+        <p style="margin-top:10px"><strong>Hypothermia (too cold):</strong> Signs include shivering, lethargy, muscle stiffness. Warm slowly with blankets and call a vet.</p>`
+      },
+      {
+        icon: '💊',
+        heading: 'Safe vs. Dangerous Medications',
+        body: `<p><strong>Never give without vet guidance:</strong></p>
+        <ul>
+          <li>Ibuprofen / Advil — toxic to dogs AND cats</li>
+          <li>Acetaminophen / Tylenol — extremely toxic to cats</li>
+          <li>Aspirin — dangerous without precise dosing</li>
+          <li>Human antihistamines — some are safe, others aren't; always check</li>
+        </ul>
+        <div class="highlight">💡 Safe pain options for pets exist — but only your vet can prescribe the right one at the right dose for your pet's weight and health.</div>`
+      },
+      {
+        icon: '✅',
+        heading: 'Module Complete!',
+        body: `<p>You now understand the key differences in caring for injured dogs and cats.</p>
+        <div class="tip">✅ Remember: cats hide pain better than dogs. If behavior changes, investigate even if you see no obvious injury.</div>`
+      }
+    ],
+    quiz: [
+      {
+        q: 'A cat is straining repeatedly in the litter box but producing no urine. This is:',
+        opts: ['Normal if it just went earlier', 'A dietary issue — switch food', 'A medical emergency', 'Behavioral — it needs more litter boxes'],
+        correct: 2,
+        feedback: 'A urinary blockage is a life-threatening emergency in cats, especially males. They need immediate veterinary care.'
+      },
+      {
+        q: 'Which human pain medication is SAFE to give cats?',
+        opts: ['Acetaminophen (Tylenol)', 'Ibuprofen (Advil)', 'Aspirin', 'None of the above'],
+        correct: 3,
+        feedback: 'None of these are safe for cats without specific veterinary guidance. Acetaminophen is especially dangerous and can be fatal in very small doses.'
+      },
+      {
+        q: 'Your large dog is retching but not vomiting, with a distended belly. You should:',
+        opts: ['Give antacids and wait', 'Take to an emergency vet immediately — this may be GDV', 'Withhold food for 24 hours', 'Give a walk to help digestion'],
+        correct: 1,
+        feedback: 'GDV (bloat/gastric torsion) is rapidly fatal. These symptoms require emergency treatment within hours.'
+      }
+    ]
+  },
+
+  {
+    id: 4,
+    icon: '🐴',
+    title: 'Large Animals',
+    desc: 'Horses, goats, sheep, and farm animal first aid.',
+    color: '#26c6da',
+    slides: [
+      {
+        icon: '🐴',
+        heading: 'Horses: Unique Challenges',
+        body: `<p>Horses are prey animals — they hide illness and injury well, and they can be dangerous when frightened or in pain.</p>
+        <ul>
+          <li><strong>Lameness:</strong> Any reluctance to bear weight needs prompt attention</li>
+          <li><strong>Colic:</strong> Abdominal pain — pawing, looking at flanks, rolling excessively — emergency</li>
+          <li><strong>Lacerations:</strong> Horses wound easily; leg wounds near joints are especially serious</li>
+          <li><strong>Founder (laminitis):</strong> Hoof pain, rocking back stance — call your vet</li>
+        </ul>
+        <div class="warning">⚠️ A horse in pain may kick or strike. Always stay at the shoulder, never behind the horse.</div>`
+      },
+      {
+        icon: '🫀',
+        heading: 'Colic in Horses',
+        body: `<p>Colic is the leading cause of death in horses. Act fast:</p>
+        <ul>
+          <li>Call your vet immediately — describe symptoms</li>
+          <li>Remove food but allow water unless instructed otherwise</li>
+          <li>Walk the horse calmly if it's trying to roll (rolling can cause gut twisting)</li>
+          <li>Do not give medications without vet guidance — masking pain delays diagnosis</li>
+          <li>Monitor vital signs: heart rate, gut sounds, gum color</li>
+        </ul>
+        <div class="highlight">💡 Normal horse heart rate: 28–44 bpm. Higher values during colic indicate pain level and urgency.</div>`
+      },
+      {
+        icon: '🐑',
+        heading: 'Goats, Sheep & Farm Animals',
+        body: `<p>Small ruminants share some traits with horses — they hide illness until it's advanced.</p>
+        <ul>
+          <li><strong>Bloat:</strong> distended left side, discomfort, not eating — move and massage the rumen</li>
+          <li><strong>Foot rot:</strong> foul smell, lameness — requires cleaning, trimming, and antibiotics</li>
+          <li><strong>Prolapse:</strong> tissue visible from rear end — cover with clean, moist cloth and call vet</li>
+          <li><strong>Wounds:</strong> fly strike risk in warm months — clean wounds promptly</li>
+        </ul>`
+      },
+      {
+        icon: '🩺',
+        heading: 'Vital Signs for Large Animals',
+        body: `<p>Know the normals so you can spot problems:</p>
+        <ul>
+          <li><strong>Horse:</strong> Temp 99–101.5°F | HR 28–44 bpm | RR 8–16 breaths/min</li>
+          <li><strong>Cattle:</strong> Temp 101–102.5°F | HR 40–80 bpm | RR 12–36 breaths/min</li>
+          <li><strong>Goat/Sheep:</strong> Temp 102–104°F | HR 70–130 bpm | RR 12–30 breaths/min</li>
+        </ul>
+        <div class="tip">✅ Gum color applies to horses too — pale, white, or dry tacky gums are emergency signs.</div>`
+      },
+      {
+        icon: '✅',
+        heading: 'Module Complete!',
+        body: `<p>You've completed the large animal first aid module!</p>
+        <div class="tip">✅ With large animals, safety comes first — an injured 1,200 lb horse can seriously injure a caretaker. Work methodically and call professional help early.</div>`
+      }
+    ],
+    quiz: [
+      {
+        q: 'A horse is pawing the ground, looking at its flank, and trying to roll. This most likely indicates:',
+        opts: ['It is playing', 'Colic — call a vet immediately', 'It is shedding its coat', 'It is bored and needs exercise'],
+        correct: 1,
+        feedback: 'These are classic signs of colic, the leading cause of death in horses. Call your vet immediately.'
+      },
+      {
+        q: 'When approaching an injured horse in pain, you should position yourself:',
+        opts: ['Directly behind the horse', 'At the shoulder, to the side', 'Directly in front of the horse', 'On the injured side'],
+        correct: 1,
+        feedback: 'Standing at the shoulder is the safest position. A horse in pain may kick backward or strike forward unpredictably.'
+      },
+      {
+        q: 'A goat\'s left side looks visibly bloated and it\'s uncomfortable. Your first step is:',
+        opts: ['Give the goat water and wait', 'Move and gently massage the rumen, then call your vet', 'Give human antacids', 'Put it in a dark quiet stall and do not disturb it'],
+        correct: 1,
+        feedback: 'Bloat in ruminants is an emergency. Moving the animal and massaging the rumen can provide temporary relief, but veterinary guidance is needed.'
+      }
+    ]
+  },
+
+  {
+    id: 5,
+    icon: '🐦',
+    title: 'Wildlife & Birds',
+    desc: 'How to safely help wild animals and injured birds.',
+    color: '#66bb6a',
+    slides: [
+      {
+        icon: '⚠️',
+        heading: 'Wildlife: Special Considerations',
+        body: `<p>Wild animals are <strong>not pets</strong>. Handling them incorrectly can cause harm to you and the animal.</p>
+        <ul>
+          <li>Wild animals can carry rabies, salmonella, and other diseases</li>
+          <li>Excessive human contact causes stress that can be fatal for wild animals</li>
+          <li>In many places, it is <em>illegal</em> to keep native wildlife without a permit</li>
+          <li>The goal is always to minimize handling and get the animal to a licensed wildlife rehabilitator</li>
+        </ul>
+        <div class="highlight">💡 Your local wildlife rehabilitation hotline or animal control can connect you with the right resources.</div>`
+      },
+      {
+        icon: '🐦',
+        heading: 'Injured Birds',
+        body: `<p>If you find an injured bird:</p>
+        <ul>
+          <li>Approach quietly and drape a light towel over the bird to reduce stress</li>
+          <li>Gently pick up using the towel, supporting the body (do not squeeze)</li>
+          <li>Place in a cardboard box with air holes and a towel on the bottom</li>
+          <li>Keep it warm (not hot), quiet, and in the dark to reduce stress</li>
+          <li>Do <strong>not</strong> give food or water — wrong food can kill a bird; aspiration is a risk</li>
+          <li>Contact a wildlife rehabilitator as soon as possible</li>
+        </ul>`
+      },
+      {
+        icon: '🦊',
+        heading: 'Injured Mammals',
+        body: `<p>For wild mammals (raccoons, foxes, deer, etc.):</p>
+        <ul>
+          <li>Do not pick up a wild mammal with your bare hands — use thick gloves</li>
+          <li>An adult wild mammal that allows you to approach it may be very ill</li>
+          <li>Any mammal that is staggering, circling, or showing no fear of humans — do not approach; call animal control</li>
+          <li>Baby animals: if a nest or mother is nearby, leave them — the mother likely returns</li>
+        </ul>
+        <div class="warning">⚠️ Rabies risk: Bats, raccoons, foxes, and skunks are high-risk species. If bitten or scratched, wash thoroughly with soap and water for 15 minutes and seek medical attention.</div>`
+      },
+      {
+        icon: '🪺',
+        heading: 'The "Baby Animal" Myth',
+        body: `<p>"If you touch a baby animal, the mother will abandon it." — This is largely a myth for most species.</p>
+        <div class="tip">✅ For birds: if you can see the nest, gently place the chick back. Parent birds will return.</div>
+        <div class="tip">✅ For fawns: a fawn lying alone is usually normal — the mother hides them for safety and returns to feed. Only intervene if you are certain it is injured or if the mother has been killed.</div>
+        <div class="tip">✅ For rabbits: wild rabbit nests are often in grass — cover it back up and leave it alone.</div>`
+      },
+      {
+        icon: '✅',
+        heading: 'Module Complete!',
+        body: `<p>You've finished all 6 modules — congratulations!</p>
+        <div class="tip">✅ The most important thing you can do for wildlife: Contact your local wildlife rehabilitator quickly. They have the training and legal permits to give wild animals the best chance of survival and release.</div>
+        <p style="margin-top:12px">Take the quiz to earn your final star! ⭐</p>`
+      }
+    ],
+    quiz: [
+      {
+        q: 'You find a baby bird on the ground and can see its nest above. You should:',
+        opts: ['Leave it — the mother will reject it if touched', 'Gently place it back in the nest', 'Keep it and feed it bread crumbs', 'Bring it inside and raise it yourself'],
+        correct: 1,
+        feedback: 'The "touching means rejection" idea is a myth. Place the chick back — parent birds will still care for it.'
+      },
+      {
+        q: 'A wild raccoon is walking in circles in daylight and shows no fear of you. You should:',
+        opts: ['Approach slowly and try to help it', 'Give it food and water', 'Do not approach — call animal control immediately', 'Take it to a wildlife vet yourself'],
+        correct: 2,
+        feedback: 'Unusual behavior (circling, daytime activity, no fear of humans) in raccoons and other mammals is a warning sign that could indicate rabies or distemper. Do not approach — call animal control.'
+      },
+      {
+        q: 'After finding an injured bird, which of these should you do?',
+        opts: ['Give it water with a dropper', 'Feed it seeds and bread', 'Place it in a dark, quiet, warm box and contact a rehabilitator', 'Keep it in a lit room so it can find food'],
+        correct: 2,
+        feedback: 'Warmth, quiet, and darkness reduce stress. Food and water given incorrectly can be fatal to birds — leave feeding to trained rehabilitators.'
+      }
+    ]
+  },
+
+  // ── CAR RACING ──────────────────────────────
+  {
+    id: 6,
+    icon: '🏎️',
+    title: 'Car Racing',
+    desc: 'Speed, safety, pit stops, and the thrill of motorsport!',
+    color: '#f44336',
+    slides: [
+      {
+        icon: '🏎️',
+        heading: 'Welcome to the Track!',
+        body: `<p>Car racing is one of the most exciting sports on Earth. But behind the speed is a world of <strong>engineering, teamwork, and safety</strong>.</p>
+        <div class="highlight">💡 Fun fact: Formula 1 cars can accelerate from 0 to 100 mph and brake back to 0 in under 5 seconds!</div>
+        <p>In this module you'll learn about car parts, race rules, pit stops, and how drivers stay safe at 200+ mph.</p>`
+      },
+      {
+        icon: '🔧',
+        heading: 'Key Parts of a Race Car',
+        body: `<p>Race cars are built for speed and safety:</p>
+        <ul>
+          <li><strong>Chassis:</strong> the stiff carbon-fiber frame — protects the driver like a cocoon</li>
+          <li><strong>Aerodynamic wings:</strong> push the car DOWN onto the track (downforce) so it doesn't fly off corners</li>
+          <li><strong>Slick tires:</strong> smooth rubber with maximum grip — they can get as hot as 212°F (100°C)</li>
+          <li><strong>KERS / ERS:</strong> energy recovery systems that harvest braking energy and reuse it for a speed boost</li>
+          <li><strong>Halo:</strong> a titanium cockpit bar that protects the driver's head from flying debris</li>
+        </ul>`
+      },
+      {
+        icon: '⛽',
+        heading: 'The Art of the Pit Stop',
+        body: `<p>A pit stop is a quick stop during the race to change tires and refuel (in some series). A world-class pit stop takes under <strong>2 seconds</strong>!</p>
+        <ul>
+          <li>Up to 20 crew members work in perfect sync</li>
+          <li>Four tires are changed simultaneously using air-powered wheel guns</li>
+          <li>Teams practice thousands of times to shave every millisecond</li>
+          <li>A slow pit stop can cost a race win — pit strategy is as important as driving</li>
+        </ul>
+        <div class="tip">✅ The record F1 pit stop (Red Bull, 2023): 1.82 seconds for all four tires!</div>`
+      },
+      {
+        icon: '🪖',
+        heading: 'Driver Safety Gear',
+        body: `<p>Modern racing is safer than ever thanks to strict gear requirements:</p>
+        <ul>
+          <li><strong>Helmet:</strong> multi-layer carbon fiber, withstands 8G impacts</li>
+          <li><strong>HANS device:</strong> Head and Neck Support — prevents whiplash in crashes</li>
+          <li><strong>Fireproof suit:</strong> withstands flame for 10–12 seconds (Nomex fabric)</li>
+          <li><strong>Gloves & boots:</strong> also fireproof, with thin soles for pedal feel</li>
+          <li><strong>SAFER barriers:</strong> foam-lined walls at tracks that absorb crash energy</li>
+        </ul>
+        <div class="warning">⚠️ Drivers can experience G-forces of 5–6G in corners — similar to a fighter jet pilot!</div>`
+      },
+      {
+        icon: '✅',
+        heading: 'Module Complete — Rev It Up!',
+        body: `<p>You've crossed the finish line on Car Racing!</p>
+        <div class="tip">✅ Key takeaway: Speed is only half the story. Engineering, teamwork, and safety make racing the high-tech sport it is today.</div>
+        <p style="margin-top:12px">Ready for the quiz? 🏁</p>`
+      }
+    ],
+    quiz: [
+      {
+        q: 'What is the purpose of aerodynamic wings on a race car?',
+        opts: ['Make the car look cool', 'Generate downforce to keep tires gripping the track', 'Reduce the car\'s weight', 'Cool the engine'],
+        correct: 1,
+        feedback: 'Wings generate downforce — they push the car INTO the track, giving the tires more grip in corners at high speed.'
+      },
+      {
+        q: 'A world-class Formula 1 pit stop (all 4 tires) takes approximately:',
+        opts: ['About 10 seconds', 'Around 30 seconds', 'Under 2 seconds', '5 minutes'],
+        correct: 2,
+        feedback: 'Elite F1 pit crews can change all four tires in under 2 seconds through thousands of hours of practice and perfect teamwork.'
+      },
+      {
+        q: 'What does the Halo device protect in a race car?',
+        opts: ['The engine from overheating', 'The tires from punctures', 'The driver\'s head from debris and impacts', 'The fuel tank'],
+        correct: 2,
+        feedback: 'The Halo is a titanium bar over the cockpit that deflects debris and protects the driver\'s head. It has saved multiple lives since being introduced in 2018.'
+      }
+    ]
+  },
+
+  // ── DRESS UP ────────────────────────────────
+  {
+    id: 7,
+    icon: '👗',
+    title: 'Dress Up!',
+    desc: 'Color, style, and fashion fundamentals for every wardrobe.',
+    color: '#e91e63',
+    slides: [
+      {
+        icon: '🌈',
+        heading: 'The Color Wheel',
+        body: `<p>Understanding color is the foundation of getting dressed with style!</p>
+        <ul>
+          <li><strong>Primary colors:</strong> Red, Yellow, Blue — can't be made by mixing others</li>
+          <li><strong>Secondary colors:</strong> Orange, Green, Purple — made by mixing two primaries</li>
+          <li><strong>Complementary colors:</strong> opposites on the wheel (blue + orange, red + green) — they make each other "pop"</li>
+          <li><strong>Analogous colors:</strong> neighbors on the wheel — they create calm, harmonious outfits</li>
+        </ul>
+        <div class="highlight">💡 A classic trick: wear one bold color and keep the rest neutral (black, white, grey, beige).</div>`
+      },
+      {
+        icon: '👔',
+        heading: 'Outfit Building Basics',
+        body: `<p>Great outfits follow a simple formula:</p>
+        <ul>
+          <li><strong>Base layer:</strong> your main piece (dress, jeans + top, trousers + shirt)</li>
+          <li><strong>Third piece:</strong> jacket, cardigan, or blazer — instantly elevates any look</li>
+          <li><strong>Shoes:</strong> match the mood of the outfit — sneakers = casual, heels/boots = dressed up</li>
+          <li><strong>Accessories:</strong> belt, bag, jewelry — "finish" the look, but don't overload it</li>
+        </ul>
+        <div class="tip">✅ The rule of three: limit yourself to three main colors or patterns in one outfit.</div>`
+      },
+      {
+        icon: '🪡',
+        heading: 'Fabrics & Seasons',
+        body: `<p>Choosing the right fabric keeps you comfortable all year:</p>
+        <ul>
+          <li><strong>Cotton & linen:</strong> breathable — great for warm weather</li>
+          <li><strong>Wool:</strong> insulating and moisture-wicking — perfect for cold weather</li>
+          <li><strong>Silk & satin:</strong> smooth and elegant — special occasions</li>
+          <li><strong>Denim:</strong> durable and versatile — goes with almost everything</li>
+          <li><strong>Synthetic (polyester, nylon):</strong> affordable and wrinkle-resistant — sportswear and everyday</li>
+        </ul>`
+      },
+      {
+        icon: '💃',
+        heading: 'Dress Codes Explained',
+        body: `<p>Different events call for different dress levels:</p>
+        <ul>
+          <li><strong>Casual:</strong> jeans, t-shirts, sneakers — everyday comfort</li>
+          <li><strong>Smart casual:</strong> neat trousers or skirt, collared shirt or blouse — restaurants, casual offices</li>
+          <li><strong>Business formal:</strong> suit/blazer, dress shirt, formal shoes — offices, interviews</li>
+          <li><strong>Black tie:</strong> tuxedo or formal gown — galas and fancy events</li>
+          <li><strong>White tie:</strong> the most formal — tailcoat, white bow tie, ball gown</li>
+        </ul>
+        <div class="highlight">💡 When in doubt, it's always better to be slightly overdressed than underdressed!</div>`
+      },
+      {
+        icon: '✅',
+        heading: 'Module Complete — You\'re Styled!',
+        body: `<p>Fabulous work! You now know the essentials of color, outfit building, fabrics, and dress codes.</p>
+        <div class="tip">✅ Style is personal — these are guidelines, not rules. Wear what makes you feel confident and comfortable!</div>`
+      }
+    ],
+    quiz: [
+      {
+        q: 'Complementary colors are colors that are:',
+        opts: ['Next to each other on the color wheel', 'All shades of the same hue', 'Opposite each other on the color wheel', 'Only primary colors'],
+        correct: 2,
+        feedback: 'Complementary colors sit opposite each other on the color wheel (e.g., blue and orange). They create high contrast and make each other stand out.'
+      },
+      {
+        q: 'Which fabric is best for staying cool in hot summer weather?',
+        opts: ['Wool', 'Polyester fleece', 'Thick denim', 'Linen'],
+        correct: 3,
+        feedback: 'Linen (and cotton) are lightweight and breathable — they\'re the classic hot-weather fabrics that keep you cool and comfortable.'
+      },
+      {
+        q: 'The "third piece" in an outfit refers to:',
+        opts: ['Your third accessory', 'A jacket, cardigan, or blazer worn over the base look', 'Your third outfit change of the day', 'The third color in your palette'],
+        correct: 1,
+        feedback: 'Adding a jacket, blazer, or cardigan as a "third piece" over a base outfit instantly makes it look more polished and put-together.'
+      }
+    ]
+  },
+
+  // ── STITCH & ANGEL ──────────────────────────
+  {
+    id: 8,
+    icon: '👽',
+    title: 'Stitch & Angel',
+    desc: 'Meet Experiment 626 & 624 — the Disney duo from Lilo & Stitch!',
+    color: '#9c27b0',
+    slides: [
+      {
+        icon: '🌺',
+        heading: 'Aloha! Welcome to Lilo & Stitch',
+        body: `<p><strong>Lilo & Stitch</strong> is a beloved Disney animated film released in <strong>2002</strong>, set on the Hawaiian island of Kauaʻi.</p>
+        <ul>
+          <li>It follows <strong>Lilo</strong>, a quirky, lonely Hawaiian girl, and her older sister <strong>Nani</strong></li>
+          <li>Lilo adopts an alien creature from the shelter, naming him <strong>Stitch</strong> — not knowing he's a genetically engineered experiment from outer space</li>
+          <li>The film's heart is the Hawaiian concept of <strong>ʻohana</strong> — family — and the idea that nobody gets left behind</li>
+        </ul>
+        <div class="highlight">💡 "ʻOhana means family. Family means nobody gets left behind or forgotten." — Lilo & Stitch (2002)</div>`
+      },
+      {
+        icon: '👽',
+        heading: 'Stitch — Experiment 626',
+        body: `<p>Stitch's full designation is <strong>Experiment 626</strong>, created by the alien scientist <strong>Dr. Jumba Jookiba</strong>.</p>
+        <ul>
+          <li>He was designed to be <strong>virtually indestructible</strong> — bulletproof, fireproof, and able to think faster than a supercomputer</li>
+          <li>He can see in the dark, lift objects 3,000 times his own weight, and scale walls and ceilings</li>
+          <li>He was originally programmed for one purpose: <strong>chaos and destruction</strong></li>
+          <li>His one weakness: he can't swim — he's too dense and sinks</li>
+          <li>His favourite food: <strong>coffee</strong>, and he loves Elvis Presley music 🎸</li>
+        </ul>
+        <div class="tip">✅ Stitch's ears and extra arms can retract into his body so he looks like a normal (if unusual) blue dog.</div>`
+      },
+      {
+        icon: '💗',
+        heading: 'Angel — Experiment 624',
+        body: `<p><strong>Angel</strong> (Experiment 624) is Stitch's love interest and one of the most powerful experiments ever created.</p>
+        <ul>
+          <li>She appears <strong>before</strong> Stitch in the experiment number sequence — 624 comes before 626</li>
+          <li>Her special ability: she can sing a siren song that turns "good" experiments back to their original evil programming</li>
+          <li>She is pink with long antennae and a heart-shaped patch on her chest</li>
+          <li>She was originally one of <strong>Gantu's</strong> captured experiments before being rescued</li>
+          <li>Angel and Stitch's relationship is a fan favourite — she's his "boojiboo" (sweetheart)</li>
+        </ul>`
+      },
+      {
+        icon: '🌊',
+        heading: 'The World of the Experiments',
+        body: `<p>In the <em>Lilo & Stitch</em> universe, Dr. Jumba created <strong>627 experiments</strong> total, each with a unique ability and number.</p>
+        <ul>
+          <li>Each experiment has a <strong>one-true-place</strong> — a role in the world where their ability does good instead of harm</li>
+          <li>Stitch's one-true-place: with Lilo and her ʻohana on Kauaʻi</li>
+          <li>Angel's one-true-place: performing and spreading joy with her singing voice</li>
+          <li>The <em>Lilo & Stitch: The Series</em> animated show (2003–2006) featured Lilo and Stitch finding and rehabilitating many of these experiments</li>
+        </ul>
+        <div class="highlight">💡 The concept of finding every experiment's "one-true-place" is a metaphor for belonging — everyone has a place where they fit.</div>`
+      },
+      {
+        icon: '✅',
+        heading: 'Module Complete — ʻOhana!',
+        body: `<p>You now know the story of Stitch, Angel, and the world of Lilo & Stitch!</p>
+        <div class="tip">✅ The real message of Lilo & Stitch: even someone created for destruction can choose love, family, and belonging. Nobody gets left behind.</div>
+        <p style="margin-top:12px">Take the quiz and show Stitch what you've learned! 👽</p>`
+      }
+    ],
+    quiz: [
+      {
+        q: 'What is Stitch\'s experiment number?',
+        opts: ['Experiment 001', 'Experiment 624', 'Experiment 626', 'Experiment 777'],
+        correct: 2,
+        feedback: 'Stitch is Experiment 626, created by Dr. Jumba Jookiba. Angel is Experiment 624 — she has a lower number, meaning she was created before Stitch!'
+      },
+      {
+        q: 'What is Angel\'s special power?',
+        opts: ['Super strength like Stitch', 'A siren song that can reprogram other experiments', 'The ability to turn invisible', 'Shooting laser beams from her eyes'],
+        correct: 1,
+        feedback: 'Angel can sing a siren song that turns "good" experiments back to their original evil programming — making her one of the most dangerous experiments ever created.'
+      },
+      {
+        q: 'What does the Hawaiian word ʻohana mean?',
+        opts: ['Adventure', 'Ocean', 'Family', 'Alien'],
+        correct: 2,
+        feedback: 'ʻOhana means family — and as Lilo says, "family means nobody gets left behind or forgotten." It\'s the core message of the whole film.'
+      }
+    ]
+  },
+
+  // ── PILLOW FIGHT ────────────────────────────
+  {
+    id: 9,
+    icon: '🪃',
+    title: 'Pillow Fight!',
+    desc: 'Rules, strategies, safety tips, and the wild history of pillow fights!',
+    color: '#3f51b5',
+    slides: [
+      {
+        icon: '💥',
+        heading: 'Welcome to Pillow Fight Academy!',
+        body: `<p>Pillow fights are one of the most joyful, energetic games ever invented. But like any good game, the best pillow fights have <strong>rules, strategy, and safety</strong>.</p>
+        <div class="highlight">💡 Fun fact: The world's largest pillow fight took place in New York City in 2015 — over 6,000 people participated at once!</div>
+        <p style="margin-top:10px">In this module you'll learn how to fight fair, fight smart, and make sure everyone has a blast.</p>`
+      },
+      {
+        icon: '📜',
+        heading: 'The Rules of a Fair Pillow Fight',
+        body: `<p>Great pillow fights run on great rules:</p>
+        <ul>
+          <li><strong>Soft pillows only</strong> — no firm foam, no weighted pillows</li>
+          <li><strong>No headshots</strong> — aim for the body (torso, arms, legs)</li>
+          <li><strong>Clear the arena</strong> — move furniture, lamps, and anything breakable first</li>
+          <li><strong>Agree on boundaries</strong> — which rooms are in-bounds?</li>
+          <li><strong>Establish a truce word</strong> — one word anyone can say to instantly pause the fight (e.g., "FREEZE!")</li>
+          <li><strong>No doubling up</strong> — one-on-one is always fair; don't gang up</li>
+        </ul>`
+      },
+      {
+        icon: '🛡️',
+        heading: 'Pillow Fight Strategy',
+        body: `<p>Pillow fights reward quick thinking as much as quick arms!</p>
+        <ul>
+          <li><strong>The Block:</strong> hold your pillow up like a shield — absorbs incoming hits while you plan your counter</li>
+          <li><strong>The Feint:</strong> fake a swing one way, then swing the other — catches opponents off guard</li>
+          <li><strong>The Retreat:</strong> back away to create space, then charge — use the room's geography</li>
+          <li><strong>The Low Sweep:</strong> aim low toward legs — opponents often guard high</li>
+          <li><strong>Two-pillow defense:</strong> hold two pillows, one for blocking and one for attacking</li>
+        </ul>
+        <div class="tip">✅ Footwork wins fights! Stay light on your feet and never stand still for long.</div>`
+      },
+      {
+        icon: '⚠️',
+        heading: 'Pillow Fight Safety',
+        body: `<p>Keeping it safe keeps it fun for everyone:</p>
+        <ul>
+          <li>Remove glasses and fragile jewelry before starting</li>
+          <li>Wear socks on carpet, bare feet on hardwood — avoid slipping</li>
+          <li>Keep away from stairs, balconies, and glass surfaces</li>
+          <li>If someone says "STOP" or starts crying — everyone stops immediately, no exceptions</li>
+          <li>Check the pillow — if it has a zipper, button, or hard decorative element, swap it out</li>
+        </ul>
+        <div class="warning">⚠️ The number one pillow fight injury is slipping on the floor. Always clear a safe, open space first!</div>`
+      },
+      {
+        icon: '✅',
+        heading: 'Module Complete — Fluff Champion!',
+        body: `<p>You're now trained in the art of the pillow fight!</p>
+        <div class="tip">✅ The golden rule: everyone should end the fight laughing. If someone stops having fun, pause and check in. The best pillow fight is one where everybody wants to do it again!</div>`
+      }
+    ],
+    quiz: [
+      {
+        q: 'What should you do FIRST before starting a pillow fight?',
+        opts: ['Grab the biggest pillow you can find', 'Clear the area of furniture, lamps, and breakables', 'Aim for your opponent\'s head for maximum impact', 'Turn the lights off for dramatic effect'],
+        correct: 1,
+        feedback: 'Clearing the space is the most important safety step. Collisions with furniture cause most pillow fight injuries!'
+      },
+      {
+        q: 'What is a "truce word" in a pillow fight?',
+        opts: ['A word that scores double points', 'A secret cheat code for extra hits', 'A word anyone can say to instantly pause the fight', 'The word you shout when you win'],
+        correct: 2,
+        feedback: 'A truce word (like "FREEZE!") lets anyone pause the fight instantly — important for safety and fairness.'
+      },
+      {
+        q: 'Which is the BEST target area in a fair pillow fight?',
+        opts: ['The face and head', 'The torso and arms', 'The back of the knees only', 'Anywhere is fine'],
+        correct: 1,
+        feedback: 'Aim for the body — torso, arms, and legs. Head shots are off-limits in a fair and safe pillow fight.'
+      }
+    ]
+  },
+
+  // ── PIE ─────────────────────────────────────
+  {
+    id: 10,
+    icon: '🥧',
+    title: 'Pie!',
+    desc: 'Baking science, fractions, and everything delicious about pie.',
+    color: '#ff9800',
+    slides: [
+      {
+        icon: '🥧',
+        heading: 'A Brief History of Pie',
+        body: `<p>Pies have been baked for thousands of years!</p>
+        <ul>
+          <li>Ancient Egyptians made early grain pastry shells filled with honey and fruit around 9500 BC</li>
+          <li>Ancient Greeks and Romans baked meat-filled pastry cases</li>
+          <li>Medieval Europe used thick pastry ("coffins") mainly as a cooking vessel — not always eaten</li>
+          <li>Today pies are sweet or savory, and beloved worldwide 🌍</li>
+        </ul>
+        <div class="highlight">💡 The most popular pie in the USA is apple pie — which has roots in England, not America!</div>`
+      },
+      {
+        icon: '🧑‍🍳',
+        heading: 'Anatomy of a Pie',
+        body: `<p>Every pie has three key parts:</p>
+        <ul>
+          <li><strong>Crust (pastry):</strong> made from flour, fat (butter/shortening), and water — the fat creates flaky layers</li>
+          <li><strong>Filling:</strong> sweet (fruit, custard, chocolate) or savory (meat, vegetables, cheese)</li>
+          <li><strong>Top:</strong> full crust lid, lattice pattern, crumble/streusel, or open (no top)</li>
+        </ul>
+        <p style="margin-top:12px"><strong>The science of flaky crust:</strong> Cold fat coats the flour without fully mixing — steam from the water creates pockets during baking that produce flaky layers. Keep everything <em>cold!</em></p>`
+      },
+      {
+        icon: '📐',
+        heading: 'Pie & Fractions',
+        body: `<p>Pie is the perfect way to visualize fractions!</p>
+        <ul>
+          <li>Cut a pie into <strong>2 equal pieces</strong> → each piece is <strong>½</strong></li>
+          <li>Cut into <strong>4 equal pieces</strong> → each piece is <strong>¼</strong></li>
+          <li>Cut into <strong>8 equal pieces</strong> → each piece is <strong>⅛</strong></li>
+        </ul>
+        <div class="highlight">💡 If you eat 3 slices out of 8, you've eaten <strong>3/8</strong> of the pie. The number you ate = numerator (top). Total slices = denominator (bottom).</div>
+        <p style="margin-top:10px">Adding fractions: ¼ + ¼ = 2/4 = ½ of the pie!</p>`
+      },
+      {
+        icon: '🔥',
+        heading: 'Baking Science',
+        body: `<p>Baking is chemistry! Here's what happens in the oven:</p>
+        <ul>
+          <li><strong>Maillard reaction:</strong> proteins + sugars brown at ~300°F — gives crust its golden color and flavor</li>
+          <li><strong>Starch gelatinization:</strong> starches in fruit fillings absorb liquid and thicken when heated</li>
+          <li><strong>Egg protein setting:</strong> custard and quiche fillings firm up as egg proteins cook</li>
+          <li><strong>Steam expansion:</strong> water in butter turns to steam, puffing the pastry layers apart</li>
+        </ul>
+        <div class="tip">✅ Blind baking (pre-baking an empty crust) prevents a soggy bottom on custard pies.</div>`
+      },
+      {
+        icon: '✅',
+        heading: 'Module Complete — Pie-erfect!',
+        body: `<p>You've baked through the history, science, and math of pie!</p>
+        <div class="tip">✅ Try baking a simple apple pie — measuring ingredients builds real math skills, and the result is delicious. Fractions taste best warm with ice cream.</div>`
+      }
+    ],
+    quiz: [
+      {
+        q: 'You cut a pie into 8 equal slices and eat 2. What fraction of the pie did you eat?',
+        opts: ['2/6', '1/4 (which equals 2/8)', '2/10', '1/3'],
+        correct: 1,
+        feedback: '2 slices out of 8 = 2/8. Simplified, 2/8 = 1/4. You ate one quarter of the pie!'
+      },
+      {
+        q: 'What makes pie crust flaky?',
+        opts: ['Adding lots of sugar', 'Using warm butter so it melts into the flour evenly', 'Cold fat that stays in separate layers and creates steam pockets when baked', 'Mixing the dough as much as possible'],
+        correct: 2,
+        feedback: 'Cold fat coats the flour without fully combining. During baking, water in the fat turns to steam and puffs the layers apart — creating flakiness!'
+      },
+      {
+        q: 'The Maillard reaction causes pie crust to:',
+        opts: ['Rise and puff up', 'Turn golden-brown and develop flavor', 'Become soggy', 'Crack along the edges'],
+        correct: 1,
+        feedback: 'The Maillard reaction is a chemical reaction between proteins and sugars at high heat that produces browning and hundreds of flavor compounds.'
+      }
+    ]
+  },
+
+  // ── MATH & SPELLING ─────────────────────────
+  {
+    id: 11,
+    icon: '🔢',
+    title: 'Math & Spelling',
+    desc: 'Numbers, words, and the fun where math and language meet!',
+    color: '#009688',
+    slides: [
+      {
+        icon: '🔢',
+        heading: 'Spelling Numbers',
+        body: `<p>Knowing how to spell numbers correctly is an important skill for writing checks, essays, and formal documents!</p>
+        <p style="margin-top:10px"><strong>General rules:</strong></p>
+        <ul>
+          <li>Spell out numbers <strong>one through nine</strong> in most writing</li>
+          <li>Use numerals for <strong>10 and above</strong> in informal/technical writing</li>
+          <li>Always spell out a number at the <strong>start of a sentence</strong></li>
+          <li>Hyphenate compound numbers: twenty-<strong>one</strong>, forty-<strong>seven</strong></li>
+        </ul>
+        <div class="highlight">💡 "Forty" not "fourty" — this is one of the most commonly misspelled numbers!</div>`
+      },
+      {
+        icon: '➕',
+        heading: 'Math Vocabulary',
+        body: `<p>Understanding math words helps you solve problems faster:</p>
+        <ul>
+          <li><strong>Sum:</strong> the result of addition (5 + 3 = 8, the <em>sum</em> is 8)</li>
+          <li><strong>Difference:</strong> the result of subtraction (10 − 4 = 6)</li>
+          <li><strong>Product:</strong> the result of multiplication (3 × 4 = 12)</li>
+          <li><strong>Quotient:</strong> the result of division (20 ÷ 4 = 5)</li>
+          <li><strong>Remainder:</strong> what's left after dividing evenly (7 ÷ 2 = 3 remainder 1)</li>
+        </ul>
+        <div class="tip">✅ Trick: "product" sounds like "produce" — multiplication produces a new, larger number!</div>`
+      },
+      {
+        icon: '🔤',
+        heading: 'Word Problems Made Easy',
+        body: `<p>Word problems combine reading and math. Here's a strategy that always works:</p>
+        <ul>
+          <li><strong>Step 1 — Read:</strong> read the whole problem before doing any math</li>
+          <li><strong>Step 2 — Identify:</strong> what is the question actually asking?</li>
+          <li><strong>Step 3 — Keywords:</strong> "total" / "altogether" = add | "left" / "remaining" = subtract | "each" / "groups of" = multiply | "split" / "share equally" = divide</li>
+          <li><strong>Step 4 — Solve:</strong> write the equation and calculate</li>
+          <li><strong>Step 5 — Check:</strong> does your answer make sense?</li>
+        </ul>`
+      },
+      {
+        icon: '🧮',
+        heading: 'Patterns & Sequences',
+        body: `<p>Math is full of patterns — spotting them is a superpower!</p>
+        <ul>
+          <li><strong>Even numbers:</strong> 2, 4, 6, 8… always end in 0, 2, 4, 6, or 8</li>
+          <li><strong>Odd numbers:</strong> 1, 3, 5, 7… always end in 1, 3, 5, 7, or 9</li>
+          <li><strong>Multiples of 10:</strong> 10, 20, 30… always end in 0</li>
+          <li><strong>Square numbers:</strong> 1, 4, 9, 16, 25… each is a number times itself</li>
+        </ul>
+        <div class="highlight">💡 Spelling challenge: can you spell "one hundred thousand million"? That's 100,000,000,000 — one hundred billion!</div>`
+      },
+      {
+        icon: '✅',
+        heading: 'Module Complete — Outstanding!',
+        body: `<p>You've leveled up in both math AND spelling — the ultimate combo!</p>
+        <div class="tip">✅ Practice writing out math word problems in full sentences. It strengthens both skills at once and helps you spot errors in your own reasoning.</div>
+        <p style="margin-top:12px">Take the quiz to prove your double skills! 🔢📝</p>`
+      }
+    ],
+    quiz: [
+      {
+        q: 'How do you correctly spell the number 40?',
+        opts: ['Fourty', 'Forty', 'Fourtey', 'Fortey'],
+        correct: 1,
+        feedback: '"Forty" — no "u"! This is one of the most commonly misspelled numbers. Remember: four has a U, but forty does NOT.'
+      },
+      {
+        q: 'In math, the "product" is the result of which operation?',
+        opts: ['Addition', 'Subtraction', 'Multiplication', 'Division'],
+        correct: 2,
+        feedback: 'The product is the result of multiplication. Sum = addition, Difference = subtraction, Quotient = division.'
+      },
+      {
+        q: 'A word problem says "Emma has 24 stickers and shares them equally among 6 friends." Which operation solves this?',
+        opts: ['Addition', 'Subtraction', 'Multiplication', 'Division'],
+        correct: 3,
+        feedback: '"Shares equally" is the key phrase — it means division. 24 ÷ 6 = 4 stickers each.'
+      }
+    ]
+  }
+];
+
+// ═══════════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════════
+let currentModule = null;
+let currentSlide = 0;
+let currentQuizQ = 0;
+let quizScore = 0;
+let quizAnswered = false;
+let completedModules = new Set(JSON.parse(localStorage.getItem('sf_done') || '[]'));
+
+// ═══════════════════════════════════════════════
+//  HELPERS
+// ═══════════════════════════════════════════════
+function saveProgress() {
+  localStorage.setItem('sf_done', JSON.stringify([...completedModules]));
+}
+
+function updateProgressBar() {
+  const pct = (completedModules.size / modules.length) * 100;
+  document.getElementById('progress-bar').style.width = pct + '%';
+}
+
+function updateStars() {
+  const done = completedModules.size;
+  const filled = '⭐'.repeat(done) + '☆'.repeat(modules.length - done);
+  document.getElementById('header-stars').textContent = filled;
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// ═══════════════════════════════════════════════
+//  HOME
+// ═══════════════════════════════════════════════
+function renderHome() {
+  const grid = document.getElementById('module-grid');
+  grid.innerHTML = '';
+  modules.forEach(m => {
+    const done = completedModules.has(m.id);
+    const card = document.createElement('div');
+    card.className = `module-card mod-${m.id} ${done ? 'done' : ''}`;
+    card.innerHTML = `
+      <span class="icon">${m.icon}</span>
+      <h3>${m.title}</h3>
+      <p>${m.desc}</p>
+      <div class="badge">✓</div>
+    `;
+    card.onclick = () => startLesson(m.id);
+    grid.appendChild(card);
+  });
+  updateProgressBar();
+  updateStars();
+}
+
+function goHome() {
+  renderHome();
+  showScreen('home');
+}
+
+// ═══════════════════════════════════════════════
+//  LESSON
+// ═══════════════════════════════════════════════
+function startLesson(id) {
+  currentModule = modules.find(m => m.id === id);
+  currentSlide = 0;
+  document.getElementById('lesson-title').textContent = `${currentModule.icon} ${currentModule.title}`;
+  renderSlide();
+  showScreen('lesson');
+}
+
+function renderSlide() {
+  const mod = currentModule;
+  const slides = mod.slides;
+  const slide = slides[currentSlide];
+  const total = slides.length;
+  const isLast = currentSlide === total - 1;
+
+  document.getElementById('slide-box').innerHTML = `
+    <div class="slide-icon">${slide.icon}</div>
+    <div class="slide-heading">${slide.heading}</div>
+    <div class="slide-body">${slide.body}</div>
+  `;
+
+  document.getElementById('slide-counter').textContent = `${currentSlide + 1} / ${total}`;
+
+  // dots
+  let dots = '';
+  for (let i = 0; i < total; i++) {
+    dots += `<span class="${i === currentSlide ? 'active' : ''}"></span>`;
+  }
+  document.getElementById('slide-dots').innerHTML = dots;
+
+  const btn = document.getElementById('btn-next');
+  if (isLast) {
+    btn.textContent = 'Take Quiz 📝';
+    btn.className = 'btn btn-quiz';
+  } else {
+    btn.textContent = 'Next →';
+    btn.className = 'btn btn-next';
+  }
+}
+
+function nextSlide() {
+  const total = currentModule.slides.length;
+  if (currentSlide < total - 1) {
+    currentSlide++;
+    renderSlide();
+  } else {
+    startQuiz();
+  }
+}
+
+// ═══════════════════════════════════════════════
+//  QUIZ
+// ═══════════════════════════════════════════════
+function startQuiz() {
+  currentQuizQ = 0;
+  quizScore = 0;
+  quizAnswered = false;
+  document.getElementById('quiz-title').textContent = `${currentModule.icon} ${currentModule.title} Quiz`;
+  renderQuizQ();
+  showScreen('quiz');
+}
+
+function renderQuizQ() {
+  const q = currentModule.quiz[currentQuizQ];
+  const total = currentModule.quiz.length;
+
+  document.getElementById('quiz-q-num').textContent = `Question ${currentQuizQ + 1} of ${total}`;
+  document.getElementById('quiz-question').textContent = q.q;
+
+  const opts = document.getElementById('quiz-options');
+  opts.innerHTML = '';
+  q.opts.forEach((opt, i) => {
+    const el = document.createElement('div');
+    el.className = 'quiz-opt';
+    el.textContent = opt;
+    el.onclick = () => answerQ(i);
+    opts.appendChild(el);
+  });
+
+  document.getElementById('quiz-feedback').className = 'quiz-feedback';
+  document.getElementById('quiz-feedback').textContent = '';
+  document.getElementById('btn-quiz-next').style.display = 'none';
+  quizAnswered = false;
+}
+
+function answerQ(chosen) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+
+  const q = currentModule.quiz[currentQuizQ];
+  const opts = document.querySelectorAll('.quiz-opt');
+
+  opts.forEach((el, i) => {
+    if (i === q.correct) el.classList.add('correct');
+    else if (i === chosen) el.classList.add('wrong');
+  });
+
+  const fb = document.getElementById('quiz-feedback');
+  if (chosen === q.correct) {
+    quizScore++;
+    fb.textContent = '✅ Correct! ' + q.feedback;
+    fb.className = 'quiz-feedback show ok';
+  } else {
+    fb.textContent = '❌ ' + q.feedback;
+    fb.className = 'quiz-feedback show bad';
+  }
+
+  const isLast = currentQuizQ === currentModule.quiz.length - 1;
+  const btn = document.getElementById('btn-quiz-next');
+  btn.textContent = isLast ? 'See Results 🎉' : 'Next Question →';
+  btn.style.display = 'inline-block';
+}
+
+function nextQuizQ() {
+  const total = currentModule.quiz.length;
+  if (currentQuizQ < total - 1) {
+    currentQuizQ++;
+    renderQuizQ();
+  } else {
+    showResult();
+  }
+}
+
+function retryQuiz() {
+  startQuiz();
+}
+
+// ═══════════════════════════════════════════════
+//  RESULT
+// ═══════════════════════════════════════════════
+function showResult() {
+  const total = currentModule.quiz.length;
+  const pct = Math.round((quizScore / total) * 100);
+  const passed = pct >= 67;
+
+  let icon, msg;
+  if (pct === 100) {
+    icon = '🏆'; msg = 'Perfect score! You\'re an animal first aid expert for this topic. Keep it up!';
+    confettiBurst();
+  } else if (passed) {
+    icon = '⭐'; msg = 'Great job! Review any questions you missed and you\'ll be fully prepared.';
+    confettiBurst(20);
+  } else {
+    icon = '📚'; msg = 'Not quite there yet — review the lesson slides and try again. You\'ve got this!';
+  }
+
+  if (passed) {
+    completedModules.add(currentModule.id);
+    saveProgress();
+  }
+
+  document.getElementById('result-icon').textContent = icon;
+  document.getElementById('result-score').textContent = `${quizScore} / ${total}`;
+  document.getElementById('result-label').textContent = `${pct}% — ${passed ? 'Module Complete!' : 'Keep Practicing'}`;
+  document.getElementById('result-msg').textContent = msg;
+
+  showScreen('result');
+  updateProgressBar();
+  updateStars();
+}
+
+// ═══════════════════════════════════════════════
+//  CONFETTI
+// ═══════════════════════════════════════════════
+function confettiBurst(count = 60) {
+  const wrap = document.getElementById('confetti-wrap');
+  wrap.innerHTML = '';
+  const colors = ['#4fc3f7','#ffa726','#ef5350','#ab47bc','#66bb6a','#ffee58','#26c6da'];
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti-piece';
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.background = colors[Math.floor(Math.random() * colors.length)];
+    el.style.width = (8 + Math.random() * 8) + 'px';
+    el.style.height = (8 + Math.random() * 8) + 'px';
+    el.style.borderRadius = Math.random() > .5 ? '50%' : '2px';
+    const dur = (1.5 + Math.random() * 2).toFixed(2);
+    const delay = (Math.random() * .8).toFixed(2);
+    el.style.animation = `fall ${dur}s ${delay}s linear forwards`;
+    wrap.appendChild(el);
+  }
+  setTimeout(() => { wrap.innerHTML = ''; }, 4000);
+}
+
+// ═══════════════════════════════════════════════
+//  SHARE
+// ═══════════════════════════════════════════════
+function shareOnX() {
+  const text = `My kid asked me to make a learning app about:
+• animal first aid 🐾
+• car racing 🏎️
+• pillow fights 🪃
+• pie 🥧
+
+So I did. It took one afternoon.
+
+Now we want to sell it for $100B.
+
+Try it: https://mpaccrypto.github.io/BigGracie/
+
+@elonmusk thoughts?`;
+  const url = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text);
+  window.open(url, '_blank');
+}
+
+// ═══════════════════════════════════════════════
+//  BOOT
+// ═══════════════════════════════════════════════
+renderHome();
+</script>
+</body>
+</html>
